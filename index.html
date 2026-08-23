@@ -1,421 +1,1806 @@
 <!DOCTYPE html>
 <html lang="mn">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#07090d" />
-  <title>NOVA MOVIES</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05070b">
 
-  <style>
-    :root{
-      --bg:#07090d;
-      --card:#11151d;
-      --text:#f7f8fb;
-      --muted:#9ba4b5;
-      --border:#242b38;
-    }
+<title>NOVA MOVIES</title>
 
-    *{
-      box-sizing:border-box;
-    }
+<style>
 
-    html{
-      scroll-behavior:smooth;
-    }
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
 
-    body{
-      margin:0;
-      background:var(--bg);
-      color:var(--text);
-      font-family:Arial, sans-serif;
-      padding-bottom:90px;
-    }
+:root{
+  --bg:#05070b;
+  --card:#11151c;
+  --line:#202631;
+  --text:#ffffff;
+  --muted:#9199a8;
+  --purple:#8b5cf6;
+}
 
-    button,
-    input{
-      font:inherit;
-    }
+body{
+  background:var(--bg);
+  color:white;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  padding-bottom:90px;
+}
 
-    .topbar{
-      position:sticky;
-      top:0;
-      z-index:20;
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      padding:14px 16px;
-      background:rgba(7,9,13,.95);
-      backdrop-filter:blur(15px);
-      border-bottom:1px solid rgba(255,255,255,.05);
-    }
+/* HEADER */
 
-    .brand{
-      font-size:20px;
-      font-weight:900;
-    }
+header{
+  height:72px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 18px;
 
-    .brand span{
-      color:#9f7cff;
-    }
+  position:sticky;
+  top:0;
+  z-index:50;
 
-    .avatar{
-      width:36px;
-      height:36px;
-      border-radius:50%;
-      background:linear-gradient(135deg,#7c5cff,#e468ff);
-      display:grid;
-      place-items:center;
-      font-weight:800;
-    }
+  background:rgba(5,7,11,.92);
+  backdrop-filter:blur(15px);
 
-    .search-wrap{
-      display:none;
-      padding:12px 14px;
-    }
+  border-bottom:1px solid #151922;
+}
 
-    .search-wrap.active{
-      display:block;
-    }
+.logo{
+  font-size:22px;
+  font-weight:900;
+}
 
-    .search{
-      width:100%;
-      padding:13px 14px;
-      border-radius:14px;
-      border:1px solid var(--border);
-      background:#0f131a;
-      color:white;
-      outline:none;
-    }
+.logo span{
+  color:#9a6cff;
+}
 
-    .hero{
-      margin:10px 14px 20px;
-      border-radius:24px;
-      min-height:340px;
-      position:relative;
-      overflow:hidden;
-      background:
-        linear-gradient(to top,rgba(7,9,13,.98),rgba(7,9,13,.2)),
-        radial-gradient(circle at 75% 25%,#713dff,transparent 30%),
-        linear-gradient(135deg,#182036,#10131b 55%,#361f55);
-    }
+.profile{
+  width:38px;
+  height:38px;
 
-    .hero-content{
-      position:absolute;
-      left:18px;
-      right:18px;
-      bottom:18px;
-    }
+  background:linear-gradient(
+    135deg,
+    #7c4dff,
+    #d65cff
+  );
 
-    .badge{
-      display:inline-block;
-      padding:6px 10px;
-      border-radius:999px;
-      background:rgba(124,92,255,.2);
-      color:#ddd4ff;
-      font-size:12px;
-    }
+  display:flex;
+  align-items:center;
+  justify-content:center;
 
-    h1{
-      margin:10px 0 6px;
-      font-size:34px;
-    }
+  border-radius:50%;
+  font-weight:bold;
+}
 
-    .meta{
-      color:#c5cad4;
-      font-size:13px;
-      margin-bottom:12px;
-    }
+/* SEARCH */
 
-    .hero p{
-      font-size:14px;
-      line-height:1.5;
-      color:#d7dbe3;
-    }
+.searchBox{
+  padding:14px 15px;
+  display:none;
+}
 
-    .actions{
-      display:flex;
-      gap:10px;
-    }
+.searchBox.show{
+  display:block;
+}
 
-    .btn{
-      border:0;
-      border-radius:14px;
-      padding:12px 16px;
-      font-weight:bold;
-    }
+.searchBox input{
+  width:100%;
+  height:48px;
 
-    .btn-primary{
-      background:white;
-      color:#080a0e;
-    }
+  border-radius:15px;
+  border:1px solid #272d38;
 
-    .btn-dark{
-      background:rgba(255,255,255,.1);
-      color:white;
-      border:1px solid rgba(255,255,255,.1);
-    }
+  background:#10141b;
+  color:white;
 
-    .section{
-      padding:0 14px 22px;
-    }
+  padding:0 16px;
+  font-size:15px;
+  outline:none;
+}
 
-    .section-head{
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      margin-bottom:12px;
-    }
+/* HERO */
 
-    .section h2{
-      margin:0;
-      font-size:20px;
-    }
+.hero{
+  margin:14px;
 
-    .small{
-      color:var(--muted);
-      font-size:12px;
-    }
+  height:390px;
 
-    .row{
-      display:grid;
-      grid-auto-flow:column;
-      grid-auto-columns:42%;
-      gap:12px;
-      overflow-x:auto;
-      scrollbar-width:none;
-    }
+  border-radius:25px;
+  overflow:hidden;
 
-    .row::-webkit-scrollbar{
-      display:none;
-    }
+  position:relative;
 
-    .grid{
-      display:grid;
-      grid-template-columns:repeat(2,1fr);
-      gap:12px;
-    }
+  background:
+    radial-gradient(
+      circle at 75% 22%,
+      rgba(137,86,255,.75),
+      transparent 27%
+    ),
+    radial-gradient(
+      circle at 88% 60%,
+      rgba(60,30,130,.5),
+      transparent 35%
+    ),
+    linear-gradient(
+      135deg,
+      #171c2a,
+      #080a10
+    );
+}
 
-    .card{
-      background:var(--card);
-      border:1px solid var(--border);
-      border-radius:18px;
-      overflow:hidden;
-    }
+.heroOverlay{
+  position:absolute;
+  inset:0;
 
-    .poster{
-      aspect-ratio:2/3;
-      position:relative;
-      display:flex;
-      align-items:flex-end;
-      padding:12px;
-      background:linear-gradient(145deg,#22283a,#11151e);
-    }
+  background:
+    linear-gradient(
+      to top,
+      #06080d 2%,
+      rgba(6,8,13,.9) 22%,
+      transparent 75%
+    );
+}
 
-    .poster::before{
-      content:"";
-      position:absolute;
-      inset:0;
-      background:
-        radial-gradient(circle at 65% 25%,var(--glow),transparent 26%),
-        linear-gradient(to top,rgba(4,5,8,.95),transparent 65%);
-    }
+.heroContent{
+  position:absolute;
 
-    .poster-title{
-      position:relative;
-      z-index:1;
-      font-weight:900;
-      font-size:18px;
-    }
+  left:22px;
+  right:22px;
+  bottom:22px;
+}
 
-    .card-body{
-      padding:10px;
-    }
+.badge{
+  display:inline-block;
 
-    .card-name{
-      font-weight:bold;
-      font-size:14px;
-    }
+  background:#292251;
+  color:#dcd4ff;
 
-    .card-meta{
-      color:var(--muted);
-      font-size:11px;
-      margin-top:5px;
-    }
+  padding:7px 12px;
 
-    .bottom{
-      position:fixed;
-      left:0;
-      right:0;
-      bottom:0;
-      z-index:30;
-      display:grid;
-      grid-template-columns:repeat(4,1fr);
-      background:rgba(12,15,21,.96);
-      backdrop-filter:blur(18px);
-      border-top:1px solid rgba(255,255,255,.08);
-      padding:9px 6px calc(9px + env(safe-area-inset-bottom));
-    }
+  border-radius:20px;
+  font-size:13px;
 
-    .nav{
-      border:0;
-      background:transparent;
-      color:#788296;
-      display:flex;
-      flex-direction:column;
-      align-items:center;
-      gap:4px;
-      font-size:11px;
-    }
+  margin-bottom:15px;
+}
 
-    .nav.active{
-      color:white;
-    }
+.hero h1{
+  font-size:38px;
+  line-height:1;
+  margin-bottom:10px;
+}
 
-    .nav span:first-child{
-      font-size:20px;
-    }
+.heroMeta{
+  color:#c1c6d1;
+  font-size:13px;
 
-    .modal{
-      position:fixed;
-      inset:0;
-      z-index:50;
-      display:none;
-      background:rgba(0,0,0,.7);
-      align-items:flex-end;
-    }
+  margin-bottom:13px;
+}
 
-    .modal.open{
-      display:flex;
-    }
+.heroDescription{
+  font-size:14px;
+  line-height:1.5;
 
-    .sheet{
-      width:100%;
-      background:#0d1118;
-      border-radius:26px 26px 0 0;
-      padding:18px 16px 30px;
-    }
+  color:#d2d5dc;
 
-    .handle{
-      width:45px;
-      height:5px;
-      border-radius:999px;
-      background:#394151;
-      margin:0 auto 16px;
-    }
+  margin-bottom:17px;
+}
 
-    .sheet-cover{
-      height:200px;
-      border-radius:20px;
-      margin-bottom:16px;
-      padding:18px;
-      display:flex;
-      align-items:flex-end;
-      background:linear-gradient(135deg,#1d263c,#35204f);
-    }
+.heroButtons{
+  display:flex;
+  gap:10px;
+}
 
-    .sheet-cover h3{
-      margin:0;
-      font-size:30px;
-    }
+button{
+  font-family:inherit;
+}
 
-    .sheet p{
-      color:#c7cdd8;
-      line-height:1.5;
-    }
+.playButton{
 
-    .empty{
-      grid-column:1/-1;
-      text-align:center;
-      color:var(--muted);
-      padding:30px 10px;
-    }
-  </style>
+  border:none;
+
+  padding:13px 19px;
+
+  background:white;
+  color:black;
+
+  border-radius:13px;
+
+  font-weight:800;
+  font-size:15px;
+}
+
+.listButton{
+
+  border:1px solid #393e49;
+
+  padding:13px 16px;
+
+  background:#20232a;
+  color:white;
+
+  border-radius:13px;
+
+  font-weight:700;
+}
+
+/* SECTIONS */
+
+section{
+  margin-top:25px;
+}
+
+.sectionHeader{
+
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+
+  padding:0 15px;
+  margin-bottom:13px;
+}
+
+.sectionHeader h2{
+  font-size:20px;
+}
+
+.sectionHeader span{
+  font-size:12px;
+  color:#8d95a5;
+}
+
+/* HORIZONTAL ROW */
+
+.movieRow{
+
+  display:flex;
+
+  overflow-x:auto;
+
+  gap:12px;
+
+  padding:0 15px 5px 15px;
+
+  scrollbar-width:none;
+}
+
+.movieRow::-webkit-scrollbar{
+  display:none;
+}
+
+/* MOVIE */
+
+.movieCard{
+  flex:0 0 145px;
+  cursor:pointer;
+}
+
+.poster{
+
+  width:145px;
+  height:210px;
+
+  border-radius:17px;
+
+  position:relative;
+
+  overflow:hidden;
+
+  border:1px solid #222936;
+}
+
+.poster::after{
+
+  content:"";
+
+  position:absolute;
+  inset:0;
+
+  background:
+    linear-gradient(
+      to top,
+      rgba(0,0,0,.9),
+      transparent 60%
+    );
+}
+
+.posterName{
+
+  position:absolute;
+
+  bottom:14px;
+  left:12px;
+  right:10px;
+
+  z-index:2;
+
+  font-weight:900;
+  font-size:17px;
+
+  line-height:1.05;
+}
+
+.movieInfo{
+  margin-top:8px;
+}
+
+.movieTitle{
+  font-size:14px;
+  font-weight:700;
+
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.movieMeta{
+  color:#858e9d;
+
+  font-size:11px;
+
+  margin-top:4px;
+}
+
+/* POSTERS */
+
+.sintel{
+  background:
+    radial-gradient(
+      circle at 60% 24%,
+      #cc724d,
+      transparent 25%
+    ),
+    linear-gradient(
+      145deg,
+      #3a2422,
+      #121219
+    );
+}
+
+.spring{
+  background:
+    radial-gradient(
+      circle at 35% 30%,
+      #82bf76,
+      transparent 25%
+    ),
+    linear-gradient(
+      145deg,
+      #294334,
+      #111619
+    );
+}
+
+.bunny{
+  background:
+    radial-gradient(
+      circle at 50% 30%,
+      #b4e977,
+      transparent 25%
+    ),
+    linear-gradient(
+      145deg,
+      #467a4b,
+      #121a12
+    );
+}
+
+.sprite{
+  background:
+    radial-gradient(
+      circle at 70% 22%,
+      #ff9c58,
+      transparent 23%
+    ),
+    linear-gradient(
+      145deg,
+      #40252d,
+      #101115
+    );
+}
+
+.charge{
+  background:
+    radial-gradient(
+      circle at 70% 25%,
+      #f9c441,
+      transparent 20%
+    ),
+    linear-gradient(
+      145deg,
+      #3b3020,
+      #101216
+    );
+}
+
+.steel{
+  background:
+    radial-gradient(
+      circle at 70% 20%,
+      #4c9bd8,
+      transparent 23%
+    ),
+    linear-gradient(
+      145deg,
+      #203647,
+      #101217
+    );
+}
+
+/* GRID */
+
+.movieGrid{
+
+  display:grid;
+
+  grid-template-columns:
+    repeat(2,1fr);
+
+  gap:18px 12px;
+
+  padding:0 15px;
+}
+
+.movieGrid .movieCard{
+  width:100%;
+}
+
+.movieGrid .poster{
+  width:100%;
+  height:auto;
+
+  aspect-ratio:2/3;
+}
+
+/* MODAL */
+
+.movieModal{
+
+  position:fixed;
+
+  inset:0;
+
+  background:rgba(0,0,0,.84);
+
+  z-index:100;
+
+  display:none;
+
+  align-items:flex-end;
+}
+
+.movieModal.open{
+  display:flex;
+}
+
+.modalContent{
+
+  width:100%;
+
+  background:#0c1016;
+
+  border-radius:25px 25px 0 0;
+
+  padding:10px 16px
+    calc(
+      25px +
+      env(safe-area-inset-bottom)
+    );
+
+  max-height:92vh;
+
+  overflow:auto;
+}
+
+.handle{
+
+  width:45px;
+  height:5px;
+
+  background:#3b414c;
+
+  border-radius:10px;
+
+  margin:3px auto 16px;
+}
+
+.modalPoster{
+
+  width:100%;
+  height:200px;
+
+  border-radius:18px;
+
+  display:flex;
+  align-items:flex-end;
+
+  padding:18px;
+
+  margin-bottom:15px;
+}
+
+.modalPoster h2{
+
+  font-size:30px;
+
+  text-shadow:
+    0 3px 15px black;
+}
+
+.modalText{
+
+  color:#bfc5cf;
+
+  line-height:1.5;
+
+  margin:13px 0 18px;
+}
+
+/* PLAYER */
+
+.playerScreen{
+
+  position:fixed;
+
+  inset:0;
+
+  z-index:200;
+
+  background:#000;
+
+  display:none;
+}
+
+.playerScreen.open{
+  display:block;
+}
+
+.playerTop{
+
+  height:60px;
+
+  display:flex;
+  align-items:center;
+
+  gap:12px;
+
+  padding:0 15px;
+
+  background:#07090c;
+}
+
+.playerTop button{
+
+  border:none;
+  background:none;
+
+  color:white;
+
+  font-size:27px;
+}
+
+.playerTitle{
+  font-weight:700;
+}
+
+.playerFrame{
+
+  width:100%;
+
+  height:calc(100vh - 60px);
+
+  border:none;
+
+  background:black;
+}
+
+/* FAVORITES */
+
+.empty{
+
+  color:#858e9d;
+
+  text-align:center;
+
+  padding:50px 20px;
+
+  grid-column:1/-1;
+}
+
+/* BOTTOM NAV */
+
+.bottomNav{
+
+  position:fixed;
+
+  bottom:0;
+  left:0;
+  right:0;
+
+  z-index:80;
+
+  display:grid;
+
+  grid-template-columns:
+    repeat(4,1fr);
+
+  background:rgba(13,16,22,.97);
+
+  backdrop-filter:blur(15px);
+
+  border-top:1px solid #20242e;
+
+  padding:
+    8px 5px
+    calc(
+      8px +
+      env(safe-area-inset-bottom)
+    );
+}
+
+.navButton{
+
+  border:none;
+  background:none;
+
+  color:#737c8e;
+
+  font-size:11px;
+
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+
+  gap:4px;
+}
+
+.navButton .icon{
+  font-size:20px;
+}
+
+.navButton.active{
+  color:white;
+}
+
+/* DESKTOP */
+
+@media(min-width:700px){
+
+  body{
+    max-width:900px;
+    margin:auto;
+  }
+
+  .bottomNav{
+
+    max-width:900px;
+
+    left:50%;
+
+    transform:
+      translateX(-50%);
+  }
+
+  .movieGrid{
+    grid-template-columns:
+      repeat(4,1fr);
+  }
+
+}
+
+</style>
 </head>
 
 <body>
 
-  <header class="topbar">
-    <div class="brand">
-      <span>NOVA</span> MOVIES
-    </div>
+<header>
 
-    <div class="avatar">
-      N
-    </div>
-  </header>
-
-  <div class="search-wrap" id="searchWrap">
-    <input
-      id="searchInput"
-      class="search"
-      placeholder="Кино хайх..."
-    />
+  <div class="logo">
+    <span>NOVA</span>
+    MOVIES
   </div>
 
-  <main id="homePage">
+  <div class="profile">
+    N
+  </div>
 
-    <section class="hero">
+</header>
 
-      <div class="hero-content">
 
-        <span class="badge">
-          🔥 #1 Trending
-        </span>
+<div
+  class="searchBox"
+  id="searchBox"
+>
 
-        <h1>
-          NEON SKY
-        </h1>
+  <input
+    id="searchInput"
+    placeholder="Кино хайх..."
+  >
 
-        <div class="meta">
-          2026 • Sci-Fi • 1ц 48мин • ⭐ 8.7
-        </div>
+</div>
 
-        <p>
-          Хотын бүх гэрэл нэг шөнийн дотор унтарсны дараа
-          дөрвөн найз нууц дохионы мөрөөр явна.
-        </p>
 
-        <div class="actions">
+<main id="homePage">
 
-          <button
-            class="btn btn-primary"
-            onclick="openMovie(0)"
-          >
-            ▶ Үзэх
-          </button>
+  <div class="hero">
 
-          <button
-            class="btn btn-dark"
-            onclick="toggleFavorite(0)"
-          >
-            ＋ Миний жагсаалт
-          </button>
+    <div class="heroOverlay"></div>
 
-        </div>
+    <div class="heroContent">
+
+      <div class="badge">
+        🔥 OPEN MOVIE
+      </div>
+
+      <h1>
+        SINTEL
+      </h1>
+
+      <div class="heroMeta">
+        2010 • Fantasy • Animation • 14:48
+      </div>
+
+      <div class="heroDescription">
+        Нэгэн охин алга болсон луугаа
+        олохоор урт аялалд гарна.
+        Blender Foundation-ийн Open Movie.
+      </div>
+
+      <div class="heroButtons">
+
+        <button
+          class="playButton"
+          onclick="playMovie(0)"
+        >
+          ▶ Үзэх
+        </button>
+
+        <button
+          class="listButton"
+          onclick="toggleFavorite(0)"
+        >
+          ＋ Миний жагсаалт
+        </button>
 
       </div>
 
-    </section>
+    </div>
 
-    <section class="section">
+  </div>
 
-      <div class="section-head">
 
-        <h2>
-          🔥 Тренд
-        </h2>
+  <section>
 
-        <span class="small">
-          Шинэ
-        </span>
+    <div class="sectionHeader">
 
-      </div>
+      <h2>
+        🔥 Онцлох
+      </h2>
 
-      <div
-        class="row"
-        id="trendRow"
-      ></div>
+      <span>
+        Open Movies
+      </span>
 
-    </section>
+    </div>
 
-   
+    <div
+      class="movieRow"
+      id="featuredMovies"
+    ></div>
+
+  </section>
+
+
+  <section>
+
+    <div class="sectionHeader">
+
+      <h2>
+        🎬 Animation
+      </h2>
+
+      <span>
+        Үнэгүй
+      </span>
+
+    </div>
+
+    <div
+      class="movieRow"
+      id="animationMovies"
+    ></div>
+
+  </section>
+
+
+  <section>
+
+    <div class="sectionHeader">
+
+      <h2>
+        🍿 Бүх кино
+      </h2>
+
+    </div>
+
+    <div
+      class="movieGrid"
+      id="allMovies"
+    ></div>
+
+  </section>
+
+</main>
+
+
+<main
+  id="favoritesPage"
+  style="display:none"
+>
+
+  <section>
+
+    <div class="sectionHeader">
+
+      <h2>
+        ❤️ Миний жагсаалт
+      </h2>
+
+    </div>
+
+    <div
+      class="movieGrid"
+      id="favoritesMovies"
+    ></div>
+
+  </section>
+
+</main>
+
+
+<!-- MOVIE DETAILS -->
+
+<div
+  class="movieModal"
+  id="movieModal"
+  onclick="closeMovieModal(event)"
+>
+
+  <div class="modalContent">
+
+    <div class="handle"></div>
+
+    <div
+      class="modalPoster"
+      id="modalPoster"
+    >
+
+      <h2 id="modalTitle">
+      </h2>
+
+    </div>
+
+    <div
+      class="movieMeta"
+      id="modalMeta"
+    ></div>
+
+    <div
+      class="modalText"
+      id="modalDescription"
+    ></div>
+
+    <div class="heroButtons">
+
+      <button
+        class="playButton"
+        id="modalPlay"
+      >
+        ▶ Үзэх
+      </button>
+
+      <button
+        class="listButton"
+        id="modalFavorite"
+      >
+        ♡ Хадгалах
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- PLAYER -->
+
+<div
+  class="playerScreen"
+  id="playerScreen"
+>
+
+  <div class="playerTop">
+
+    <button
+      onclick="closePlayer()"
+    >
+      ‹
+    </button>
+
+    <div
+      class="playerTitle"
+      id="playerTitle"
+    >
+      NOVA MOVIES
+    </div>
+
+  </div>
+
+  <iframe
+    class="playerFrame"
+    id="playerFrame"
+    allow="
+      fullscreen;
+      autoplay;
+      picture-in-picture
+    "
+    allowfullscreen
+  ></iframe>
+
+</div>
+
+
+<!-- NAVIGATION -->
+
+<nav class="bottomNav">
+
+  <button
+    class="navButton active"
+    id="navHome"
+    onclick="showHome()"
+  >
+
+    <span class="icon">
+      ⌂
+    </span>
+
+    Нүүр
+
+  </button>
+
+
+  <button
+    class="navButton"
+    id="navSearch"
+    onclick="showSearch()"
+  >
+
+    <span class="icon">
+      ⌕
+    </span>
+
+    Хайх
+
+  </button>
+
+
+  <button
+    class="navButton"
+    id="navFavorite"
+    onclick="showFavorites()"
+  >
+
+    <span class="icon">
+      ♡
+    </span>
+
+    Жагсаалт
+
+  </button>
+
+
+  <button
+    class="navButton"
+    id="navInfo"
+    onclick="showInfo()"
+  >
+
+    <span class="icon">
+      ⓘ
+    </span>
+
+    Тухай
+
+  </button>
+
+</nav>
+
+
+<script>
+
+/* ==========================
+   MOVIE DATABASE
+========================== */
+
+const movies = [
+
+{
+
+  title:"Sintel",
+
+  year:2010,
+
+  category:"Fantasy",
+
+  duration:"14:48",
+
+  poster:"sintel",
+
+  description:
+  "Нэгэн охин алга болсон луугаа олохоор урт аялалд гарна.",
+
+  video:
+  "https://video.blender.org/videos/embed/2PcJe5aZqozRvH7MJ8BTmC"
+
+},
+
+{
+
+  title:"Spring",
+
+  year:2019,
+
+  category:"Fantasy",
+
+  duration:"7:44",
+
+  poster:"spring",
+
+  description:
+  "Хоньчин охин болон түүний нохой эртний байгалийн хүчнүүдтэй нүүр тулна.",
+
+  video:
+  "https://video.blender.org/videos/embed/8B5QmoLSS3mWJ4fmZZu3Ye"
+
+},
+
+{
+
+  title:"Big Buck Bunny",
+
+  year:2008,
+
+  category:"Comedy",
+
+  duration:"10:34",
+
+  poster:"bunny",
+
+  description:
+  "Тайван амьдрахыг хүссэн том туулайн хөгжилтэй адал явдал.",
+
+  video:
+  "https://video.blender.org/videos/embed/6402b77c-b61f-4a06-96ca-c8420a2becf4"
+
+},
+
+{
+
+  title:"Sprite Fright",
+
+  year:2021,
+
+  category:"Comedy",
+
+  duration:"10:30",
+
+  poster:"sprite",
+
+  description:
+  "Ойд аялж явсан залуус жижигхэн ойн амьтадтай учирна.",
+
+  video:
+  "https://video.blender.org/videos/embed/a69d68a5-a0e0-4a80-9d66-49f093c97aaf"
+
+},
+
+{
+
+  title:"Charge",
+
+  year:2022,
+
+  category:"Sci-Fi",
+
+  duration:"4:23",
+
+  poster:"charge",
+
+  description:
+  "Эрчим хүч ховордсон ирээдүйд нэгэн хүн батарейн үйлдвэрт нэвтэрнэ.",
+
+  video:
+  "https://video.blender.org/videos/embed/1AKMruUNPJQQQ4bvtHYVZQ"
+
+},
+
+{
+
+  title:"Tears of Steel",
+
+  year:2012,
+
+  category:"Sci-Fi",
+
+  duration:"12:14",
+
+  poster:"steel",
+
+  description:
+  "Ирээдүйн Амстердамд хүмүүс болон машинуудын мөргөлдөөнийг зогсоохыг оролдоно.",
+
+  video:
+  "https://video.blender.org/videos/embed/hs1zJY8mdr3iH2JNmxpeGV"
+
+}
+
+];
+
+
+/* ==========================
+   FAVORITES
+========================== */
+
+let favorites =
+JSON.parse(
+  localStorage.getItem(
+    "novaFavorites"
+  )
+) || [];
+
+
+let selectedMovie = 0;
+
+
+/* ==========================
+   CREATE CARD
+========================== */
+
+function createMovieCard(
+  movie,
+  index
+){
+
+return `
+
+<div
+  class="movieCard"
+  onclick="openMovie(${index})"
+>
+
+  <div
+    class="poster ${movie.poster}"
+  >
+
+    <div class="posterName">
+
+      ${movie.title}
+
+    </div>
+
+  </div>
+
+  <div class="movieInfo">
+
+    <div class="movieTitle">
+
+      ${movie.title}
+
+    </div>
+
+    <div class="movieMeta">
+
+      ${movie.year}
+      •
+      ${movie.category}
+      •
+      ${movie.duration}
+
+    </div>
+
+  </div>
+
+</div>
+
+`;
+
+}
+
+
+/* ==========================
+   RENDER
+========================== */
+
+function renderMovies(){
+
+  document
+  .getElementById(
+    "featuredMovies"
+  )
+  .innerHTML =
+
+  movies
+  .slice(0,5)
+  .map(
+    (movie,index) =>
+    createMovieCard(
+      movie,
+      index
+    )
+  )
+  .join("");
+
+
+  document
+  .getElementById(
+    "animationMovies"
+  )
+  .innerHTML =
+
+  movies
+  .map(
+    (movie,index) =>
+    createMovieCard(
+      movie,
+      index
+    )
+  )
+  .join("");
+
+
+  document
+  .getElementById(
+    "allMovies"
+  )
+  .innerHTML =
+
+  movies
+  .map(
+    (movie,index) =>
+    createMovieCard(
+      movie,
+      index
+    )
+  )
+  .join("");
+
+
+  renderFavorites();
+
+}
+
+
+/* ==========================
+   MOVIE MODAL
+========================== */
+
+function openMovie(index){
+
+  selectedMovie=index;
+
+  const movie=
+  movies[index];
+
+
+  const poster=
+  document.getElementById(
+    "modalPoster"
+  );
+
+
+  poster.className =
+  "modalPoster " +
+  movie.poster;
+
+
+  document
+  .getElementById(
+    "modalTitle"
+  )
+  .textContent =
+  movie.title;
+
+
+  document
+  .getElementById(
+    "modalMeta"
+  )
+  .textContent =
+
+  movie.year +
+  " • " +
+  movie.category +
+  " • " +
+  movie.duration;
+
+
+  document
+  .getElementById(
+    "modalDescription"
+  )
+  .textContent =
+  movie.description;
+
+
+  document
+  .getElementById(
+    "modalPlay"
+  )
+  .onclick =
+  () => playMovie(index);
+
+
+  updateFavoriteButton();
+
+
+  document
+  .getElementById(
+    "movieModal"
+  )
+  .classList.add(
+    "open"
+  );
+
+}
+
+
+function closeMovieModal(event){
+
+  if(
+    event.target.id ===
+    "movieModal"
+  ){
+
+    document
+    .getElementById(
+      "movieModal"
+    )
+    .classList.remove(
+      "open"
+    );
+
+  }
+
+}
+
+
+/* ==========================
+   PLAYER
+========================== */
+
+function playMovie(index){
+
+  const movie=
+  movies[index];
+
+
+  document
+  .getElementById(
+    "movieModal"
+  )
+  .classList.remove(
+    "open"
+  );
+
+
+  document
+  .getElementById(
+    "playerTitle"
+  )
+  .textContent =
+  movie.title;
+
+
+  document
+  .getElementById(
+    "playerFrame"
+  )
+  .src =
+  movie.video +
+  "?autoplay=1";
+
+
+  document
+  .getElementById(
+    "playerScreen"
+  )
+  .classList.add(
+    "open"
+  );
+
+}
+
+
+function closePlayer(){
+
+  document
+  .getElementById(
+    "playerScreen"
+  )
+  .classList.remove(
+    "open"
+  );
+
+
+  document
+  .getElementById(
+    "playerFrame"
+  )
+  .src="";
+
+}
+
+
+/* ==========================
+   FAVORITES
+========================== */
+
+function toggleFavorite(index){
+
+  if(
+    favorites.includes(index)
+  ){
+
+    favorites =
+    favorites.filter(
+      item =>
+      item !== index
+    );
+
+  }
+
+  else{
+
+    favorites.push(index);
+
+  }
+
+
+  localStorage.setItem(
+    "novaFavorites",
+    JSON.stringify(
+      favorites
+    )
+  );
+
+
+  selectedMovie=index;
+
+  updateFavoriteButton();
+
+  renderFavorites();
+
+}
+
+
+function updateFavoriteButton(){
+
+  const button =
+  document.getElementById(
+    "modalFavorite"
+  );
+
+
+  if(
+    favorites.includes(
+      selectedMovie
+    )
+  ){
+
+    button.textContent =
+    "♥ Хадгалсан";
+
+  }
+
+  else{
+
+    button.textContent =
+    "♡ Хадгалах";
+
+  }
+
+
+  button.onclick =
+  () =>
+  toggleFavorite(
+    selectedMovie
+  );
+
+}
+
+
+function renderFavorites(){
+
+  const container =
+  document.getElementById(
+    "favoritesMovies"
+  );
+
+
+  if(
+    favorites.length === 0
+  ){
+
+    container.innerHTML = `
+
+    <div class="empty">
+
+      Одоогоор хадгалсан
+      кино алга.
+
+    </div>
+
+    `;
+
+    return;
+
+  }
+
+
+  container.innerHTML =
+
+  favorites
+  .map(
+    index =>
+    createMovieCard(
+      movies[index],
+      index
+    )
+  )
+  .join("");
+
+}
+
+
+/* ==========================
+   SEARCH
+========================== */
+
+document
+.getElementById(
+  "searchInput"
+)
+.addEventListener(
+  "input",
+  function(event){
+
+    const query =
+
+    event.target.value
+    .toLowerCase()
+    .trim();
+
+
+    const filtered =
+
+    movies
+    .map(
+      (movie,index) => ({
+        movie,
+        index
+      })
+    )
+    .filter(
+      item =>
+
+      item.movie.title
+      .toLowerCase()
+      .includes(query)
+
+      ||
+
+      item.movie.category
+      .toLowerCase()
+      .includes(query)
+
+    );
+
+
+    document
+    .getElementById(
+      "allMovies"
+    )
+    .innerHTML =
+
+    filtered.length
+
+    ?
+
+    filtered
+    .map(
+      item =>
+      createMovieCard(
+        item.movie,
+        item.index
+      )
+    )
+    .join("")
+
+    :
+
+    `
+
+    <div class="empty">
+
+      Кино олдсонгүй.
+
+    </div>
+
+    `;
+
+  }
+);
+
+
+/* ==========================
+   NAVIGATION
+========================== */
+
+function resetNav(){
+
+  document
+  .querySelectorAll(
+    ".navButton"
+  )
+  .forEach(
+    button =>
+    button.classList.remove(
+      "active"
+    )
+  );
+
+}
+
+
+function showHome(){
+
+  document
+  .getElementById(
+    "homePage"
+  )
+  .style.display="";
+
+
+  document
+  .getElementById(
+    "favoritesPage"
+  )
+  .style.display="none";
+
+
+  document
+  .getElementById(
+    "searchBox"
+  )
+  .classList.remove(
+    "show"
+  );
+
+
+  resetNav();
+
+
+  document
+  .getElementById(
+    "navHome"
+  )
+  .classList.add(
+    "active"
+  );
+
+}
+
+
+function showSearch(){
+
+  showHome();
+
+
+  document
+  .getElementById(
+    "searchBox"
+  )
+  .classList.add(
+    "show"
+  );
+
+
+  resetNav();
+
+
+  document
+  .getElementById(
+    "navSearch"
+  )
+  .classList.add(
+    "active"
+  );
+
+
+  document
+  .getElementById(
+    "searchInput"
+  )
+  .focus();
+
+}
+
+
+function showFavorites(){
+
+  document
+  .getElementById(
+    "homePage"
+  )
+  .style.display="none";
+
+
+  document
+  .getElementById(
+    "favoritesPage"
+  )
+  .style.display="";
+
+
+  document
+  .getElementById(
+    "searchBox"
+  )
+  .classList.remove(
+    "show"
+  );
+
+
+  resetNav();
+
+
+  document
+  .getElementById(
+    "navFavorite"
+  )
+  .classList.add(
+    "active"
+  );
+
+
+  renderFavorites();
+
+}
+
+
+function showInfo(){
+
+  alert(
+    "NOVA MOVIES\n\n" +
+    "Энэ demo сайт Blender Open Movies-ийн албан ёсны видеонуудыг ашиглаж байна.\n\n" +
+    "Video source: Blender / Blender Studio."
+  );
+
+}
+
+
+/* ==========================
+   START
+========================== */
+
+renderMovies();
+
+</script>
+
+</body>
+</html>
