@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#07090d" />
+  <title>NOVA MOVIES</title>
+
+  <style>
+    :root{
+      --bg:#07090d;
+      --card:#11151d;
+      --text:#f7f8fb;
+      --muted:#9ba4b5;
+      --border:#242b38;
+    }
+
+    *{
+      box-sizing:border-box;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      margin:0;
+      background:var(--bg);
+      color:var(--text);
+      font-family:Arial, sans-serif;
+      padding-bottom:90px;
+    }
+
+    button,
+    input{
+      font:inherit;
+    }
+
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:20;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:14px 16px;
+      background:rgba(7,9,13,.95);
+      backdrop-filter:blur(15px);
+      border-bottom:1px solid rgba(255,255,255,.05);
+    }
+
+    .brand{
+      font-size:20px;
+      font-weight:900;
+    }
+
+    .brand span{
+      color:#9f7cff;
+    }
+
+    .avatar{
+      width:36px;
+      height:36px;
+      border-radius:50%;
+      background:linear-gradient(135deg,#7c5cff,#e468ff);
+      display:grid;
+      place-items:center;
+      font-weight:800;
+    }
+
+    .search-wrap{
+      display:none;
+      padding:12px 14px;
+    }
+
+    .search-wrap.active{
+      display:block;
+    }
+
+    .search{
+      width:100%;
+      padding:13px 14px;
+      border-radius:14px;
+      border:1px solid var(--border);
+      background:#0f131a;
+      color:white;
+      outline:none;
+    }
+
+    .hero{
+      margin:10px 14px 20px;
+      border-radius:24px;
+      min-height:340px;
+      position:relative;
+      overflow:hidden;
+      background:
+        linear-gradient(to top,rgba(7,9,13,.98),rgba(7,9,13,.2)),
+        radial-gradient(circle at 75% 25%,#713dff,transparent 30%),
+        linear-gradient(135deg,#182036,#10131b 55%,#361f55);
+    }
+
+    .hero-content{
+      position:absolute;
+      left:18px;
+      right:18px;
+      bottom:18px;
+    }
+
+    .badge{
+      display:inline-block;
+      padding:6px 10px;
+      border-radius:999px;
+      background:rgba(124,92,255,.2);
+      color:#ddd4ff;
+      font-size:12px;
+    }
+
+    h1{
+      margin:10px 0 6px;
+      font-size:34px;
+    }
+
+    .meta{
+      color:#c5cad4;
+      font-size:13px;
+      margin-bottom:12px;
+    }
+
+    .hero p{
+      font-size:14px;
+      line-height:1.5;
+      color:#d7dbe3;
+    }
+
+    .actions{
+      display:flex;
+      gap:10px;
+    }
+
+    .btn{
+      border:0;
+      border-radius:14px;
+      padding:12px 16px;
+      font-weight:bold;
+    }
+
+    .btn-primary{
+      background:white;
+      color:#080a0e;
+    }
+
+    .btn-dark{
+      background:rgba(255,255,255,.1);
+      color:white;
+      border:1px solid rgba(255,255,255,.1);
+    }
+
+    .section{
+      padding:0 14px 22px;
+    }
+
+    .section-head{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:12px;
+    }
+
+    .section h2{
+      margin:0;
+      font-size:20px;
+    }
+
+    .small{
+      color:var(--muted);
+      font-size:12px;
+    }
+
+    .row{
+      display:grid;
+      grid-auto-flow:column;
+      grid-auto-columns:42%;
+      gap:12px;
+      overflow-x:auto;
+      scrollbar-width:none;
+    }
+
+    .row::-webkit-scrollbar{
+      display:none;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:12px;
+    }
+
+    .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:18px;
+      overflow:hidden;
+    }
+
+    .poster{
+      aspect-ratio:2/3;
+      position:relative;
+      display:flex;
+      align-items:flex-end;
+      padding:12px;
+      background:linear-gradient(145deg,#22283a,#11151e);
+    }
+
+    .poster::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        radial-gradient(circle at 65% 25%,var(--glow),transparent 26%),
+        linear-gradient(to top,rgba(4,5,8,.95),transparent 65%);
+    }
+
+    .poster-title{
+      position:relative;
+      z-index:1;
+      font-weight:900;
+      font-size:18px;
+    }
+
+    .card-body{
+      padding:10px;
+    }
+
+    .card-name{
+      font-weight:bold;
+      font-size:14px;
+    }
+
+    .card-meta{
+      color:var(--muted);
+      font-size:11px;
+      margin-top:5px;
+    }
+
+    .bottom{
+      position:fixed;
+      left:0;
+      right:0;
+      bottom:0;
+      z-index:30;
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      background:rgba(12,15,21,.96);
+      backdrop-filter:blur(18px);
+      border-top:1px solid rgba(255,255,255,.08);
+      padding:9px 6px calc(9px + env(safe-area-inset-bottom));
+    }
+
+    .nav{
+      border:0;
+      background:transparent;
+      color:#788296;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:4px;
+      font-size:11px;
+    }
+
+    .nav.active{
+      color:white;
+    }
+
+    .nav span:first-child{
+      font-size:20px;
+    }
+
+    .modal{
+      position:fixed;
+      inset:0;
+      z-index:50;
+      display:none;
+      background:rgba(0,0,0,.7);
+      align-items:flex-end;
+    }
+
+    .modal.open{
+      display:flex;
+    }
+
+    .sheet{
+      width:100%;
+      background:#0d1118;
+      border-radius:26px 26px 0 0;
+      padding:18px 16px 30px;
+    }
+
+    .handle{
+      width:45px;
+      height:5px;
+      border-radius:999px;
+      background:#394151;
+      margin:0 auto 16px;
+    }
+
+    .sheet-cover{
+      height:200px;
+      border-radius:20px;
+      margin-bottom:16px;
+      padding:18px;
+      display:flex;
+      align-items:flex-end;
+      background:linear-gradient(135deg,#1d263c,#35204f);
+    }
+
+    .sheet-cover h3{
+      margin:0;
+      font-size:30px;
+    }
+
+    .sheet p{
+      color:#c7cdd8;
+      line-height:1.5;
+    }
+
+    .empty{
+      grid-column:1/-1;
+      text-align:center;
+      color:var(--muted);
+      padding:30px 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <span>NOVA</span> MOVIES
+    </div>
+
+    <div class="avatar">
+      N
+    </div>
+  </header>
+
+  <div class="search-wrap" id="searchWrap">
+    <input
+      id="searchInput"
+      class="search"
+      placeholder="Кино хайх..."
+    />
+  </div>
+
+  <main id="homePage">
+
+    <section class="hero">
+
+      <div class="hero-content">
+
+        <span class="badge">
+          🔥 #1 Trending
+        </span>
+
+        <h1>
+          NEON SKY
+        </h1>
+
+        <div class="meta">
+          2026 • Sci-Fi • 1ц 48мин • ⭐ 8.7
+        </div>
+
+        <p>
+          Хотын бүх гэрэл нэг шөнийн дотор унтарсны дараа
+          дөрвөн найз нууц дохионы мөрөөр явна.
+        </p>
+
+        <div class="actions">
+
+          <button
+            class="btn btn-primary"
+            onclick="openMovie(0)"
+          >
+            ▶ Үзэх
+          </button>
+
+          <button
+            class="btn btn-dark"
+            onclick="toggleFavorite(0)"
+          >
+            ＋ Миний жагсаалт
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <section class="section">
+
+      <div class="section-head">
+
+        <h2>
+          🔥 Тренд
+        </h2>
+
+        <span class="small">
+          Шинэ
+        </span>
+
+      </div>
+
+      <div
+        class="row"
+        id="trendRow"
+      ></div>
+
+    </section>
+
+   
